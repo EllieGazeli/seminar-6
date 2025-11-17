@@ -1,45 +1,47 @@
-const int MAX_SIZE = 80;
+#include <iostream>
+
+const int MAX_SIZE = 20;
 
 
-void printZigZag (int matrix[MAX_SIZE][MAX_SIZE], int n, int m) 
+void printZigZag (int matrix[MAX_SIZE][MAX_SIZE], int n, int m)
 {
-	if (!matrix) {
-		return;
-	}
-	for (int i = 0; i < n; i++)
-	{
-		if (i % 2 == 0)
-		{
-			for (int j = 0; j < m; j++)
-			{
-				std::cout << matrix[i][j] << " ";
-			}
+    if (!matrix) {
+        return;
+    }
+    for (int i = 0; i < n; i++)
+    {
+        if (i % 2 == 0)
+        {
+            for (int j = 0; j < m; j++)
+            {
+                std::cout << matrix[i][j] << " ";
+            }
+            std::cout << std::endl;
+        }
+        else
+        {
+            for (int j = m - 1; j >= 0; j--)
+            {
+                std::cout << matrix[i][j] << " ";
+            }
+            std::cout << std::endl;
+        }
+    }
 
-		}
-		else
-		{
-			for (int j = m - 1; j >= 0; j--)
-			{
-				std::cout << matrix[i][j] << " ";
-			}
-			std::cout << std::endl;
-		}
-	}
-	
 }
 
 int main()
 {
-	int matrix[MAX_SIZE][MAX_SIZE];
-	int n, m;
-	std::cin >> n >> m;
-	for (int i = 0; i < n; i++)
-	{
-		for (int j = 0; j < m; j++)
-		{
-			std::cin >> matrix[i][j];
-		}
-	}
-	std::cout << "input of data complete. you now have a matrix n by m.";
-	printZigZag(matrix, n, m);
+    int matrix[MAX_SIZE][MAX_SIZE];
+    int n, m;
+    std::cin >> n >> m;
+    for (int i = 0; i < n; i++)
+    {
+        for (int j = 0; j < m; j++)
+        {
+            std::cin >> matrix[i][j];
+        }
+    }
+    std::cout << "input of data complete. you now have a matrix n by m.";
+    printZigZag(matrix, n, m);
 }

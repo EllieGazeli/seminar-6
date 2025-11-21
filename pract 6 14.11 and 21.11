@@ -1,3 +1,54 @@
+ZAD 23 MULTIDIMENSIONAL 
+
+#include <iostream>
+#include <math.h>
+
+const int MAXSIZE = 10;
+
+void input(int arr[MAXSIZE][MAXSIZE], int elements)
+{
+	
+	for (int i = 0; i < elements; i++)
+	{
+		for (int j = 0; j < elements; j++)
+		{
+			std::cin >> arr[i][j];
+		}
+	}
+	std::cout << "input complete. you should have " << elements * elements << "elements.";
+}
+
+void mainDiag(int arr[MAXSIZE][MAXSIZE], int elements) 
+{
+	for (int i = 0; i < elements; i++)
+	{
+		for (int j = 0; j < elements; j++)
+		{
+			if (i == j) 
+			{
+				std::cout << arr[i][j] << " ";
+			}
+		}
+	}
+	std::cout << "tjese should be elements on the 1st diagonal. good luck!";
+}
+
+int main() 
+{
+
+	std::cout << "how many elements do u wanT in every row/column? ";
+	int elements;
+	std::cin >> elements; 
+
+	int arr[MAXSIZE][MAXSIZE];
+
+	input(arr, elements);
+	mainDiag(arr, elements);
+}
+
+
+
+ZAD 3 MULTIDIMENSIONAL
 #include <iostream>
 
 const int MAX_SIZE = 20;
